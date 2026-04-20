@@ -1,0 +1,11 @@
+<app-simple-page title="FAQs" description="Questions fréquentes du site public." eyebrow="Communication">
+  <app-data-table
+    [columns]="[
+      { key: 'question', label: 'Question' },
+      { key: 'category', label: 'Catégorie' },
+      { key: 'status', label: 'Statut' },
+      { key: 'order', label: 'Ordre' }
+    ]"
+    [data]="faqs"
+  />
+</app-simple-page>

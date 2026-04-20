@@ -1,0 +1,26 @@
+<app-simple-page
+  title="Tableau de bord"
+  description="Vue synthetique des operations ShapLocation."
+  eyebrow="Backoffice"
+>
+  <section class="stats-grid">
+    @for (stat of stats; track stat.title) {
+      <app-stat-card [title]="stat.title" [value]="stat.value" [color]="stat.color" [icon]="stat.icon" />
+    }
+  </section>
+
+  <section class="dashboard-panels">
+    <div class="panel">
+      <h2>Derniers articles</h2>
+      <app-data-table
+        [columns]="[
+          { key: 'title', label: 'Titre', sortable: true },
+          { key: 'status', label: 'Statut', sortable: true },
+          { key: 'price', label: 'Prix', sortable: true }
+        ]"
+        [data]="recentArticles"
+        [pageSize]="5"
+      />
+    </div>
+  </section>
+</app-simple-page>

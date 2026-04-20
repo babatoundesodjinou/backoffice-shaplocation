@@ -1,0 +1,81 @@
+<app-simple-page title="Categories" description="Gestion des categories de biens et de leur classification." eyebrow="Administration">
+  <div class="entity-toolbar">
+    <a class="app-btn app-btn--secondary" routerLink="/backoffice/categories/new">
+      <lucide-icon name="save" [size]="16"></lucide-icon>
+      <span>Formulaire page</span>
+    </a>
+    <button type="button" class="app-btn app-btn--primary" (click)="openCreateModal()">
+      <lucide-icon name="plus" [size]="16"></lucide-icon>
+      <span>Ajouter</span>
+    </button>
+  </div>
+
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom', sortable: true },
+      { key: 'articlesCount', label: 'Articles', sortable: true },
+      { key: 'status', label: 'Statut', sortable: true }
+    ]"
+    [data]="categories()"
+    [pageSize]="6"
+    (rowAction)="handleRowAction($event)"
+  />
+
+  <app-form-modal-shell
+    [open]="modalOpen()"
+    [title]="editingId() ? 'Modifier la categorie' : 'Nouvelle categorie'"
+    description="Modele modal reutilisable pour l ajout et la modification rapide de donnees."
+    icon="pencil"
+    (close)="closeModal()"
+  >
+    <div modal-body class="modal-form">
+      <label class="app-field">
+        <span class="app-label">Nom</span>
+        <span class="app-input-wrap">
+          <input class="app-input" [formControl]="form.controls.name" placeholder="Ex: Villas premium" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Statut</span>
+        <span class="app-input-wrap">
+          <select class="app-input" [formControl]="form.controls.status">
+            <option value="Actif">Actif</option>
+            <option value="Brouillon">Brouillon</option>
+            <option value="Archive">Archive</option>
+          </select>
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Icône</span>
+        <span class="app-input-wrap">
+          <input class="app-input" [formControl]="form.controls.icon" placeholder="tag" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Description</span>
+        <span class="app-input-wrap">
+          <textarea class="app-input" [formControl]="form.controls.description" rows="4" placeholder="Usage de la categorie"></textarea>
+        </span>
+      </label>
+    </div>
+
+    <div modal-actions>
+      <button type="button" class="app-btn app-btn--ghost" (click)="closeModal()">Annuler</button>
+      <button type="button" class="app-btn app-btn--primary" (click)="save()">
+        <lucide-icon name="save" [size]="16"></lucide-icon>
+        <span>{{ editingId() ? 'Mettre a jour' : 'Enregistrer' }}</span>
+      </button>
+    </div>
+  </app-form-modal-shell>
+
+  <app-confirm-modal
+    [open]="!!deleteCandidate()"
+    title="Supprimer la categorie"
+    [description]="'Cette action retirera definitivement ' + (deleteCandidate()?.name || 'cet element') + '.'"
+    (cancel)="deleteCandidate.set(null)"
+    (confirm)="confirmDelete()"
+  />
+</app-simple-page>

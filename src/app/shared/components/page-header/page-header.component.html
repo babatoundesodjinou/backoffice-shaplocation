@@ -1,0 +1,10 @@
+<header class="page-header">
+  @if (eyebrow) {
+    <p>{{ eyebrow }}</p>
+  }
+  <h1>{{ title }}</h1>
+  @if (description) {
+    <span>{{ description }}</span>
+  }
+  <ng-content />
+</header>

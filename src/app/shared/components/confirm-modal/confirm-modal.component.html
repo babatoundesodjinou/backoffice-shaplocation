@@ -1,0 +1,21 @@
+@if (open) {
+  <div class="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal__icon">
+        <lucide-icon name="circle-alert" [size]="20"></lucide-icon>
+      </div>
+      <h3>{{ title }}</h3>
+      <p>{{ description }}</p>
+      <div class="actions">
+        <button type="button" class="cancel-btn" (click)="cancel.emit()">
+          <lucide-icon name="x" [size]="16"></lucide-icon>
+          <span>Annuler</span>
+        </button>
+        <button type="button" class="confirm-btn" (click)="confirm.emit()">
+          <lucide-icon name="shield-check" [size]="16"></lucide-icon>
+          <span>Confirmer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

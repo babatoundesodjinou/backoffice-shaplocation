@@ -1,0 +1,21 @@
+<app-simple-page title="Détail article" description="Aperçu complet du bien." eyebrow="Biens & Annonces">
+  <section class="detail-hero">
+    <app-badge status="Publié" />
+    <h2>Villa moderne à Cotonou</h2>
+    <p>{{ 120000 | xof }} / mois</p>
+    <app-star-rating [value]="4" />
+  </section>
+
+  <section class="detail-grid">
+    <app-stat-card title="Surface" value="140 m²" color="brand" icon="square" />
+    <app-stat-card title="Chambres" value="4" color="accent" icon="bed" />
+    <app-stat-card title="Visites" value="12" color="success" icon="calendar-check" />
+  </section>
+
+  <app-map-picker />
+
+  <div class="detail-gallery">
+    <img src="assets/logo.png" alt="placeholder" />
+    <img src="assets/logo.png" alt="placeholder" />
+  </div>
+</app-simple-page>

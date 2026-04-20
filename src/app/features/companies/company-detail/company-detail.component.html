@@ -1,0 +1,13 @@
+<app-simple-page title="Fiche entreprise" description="Modele d affichage detaille des informations partenaire." eyebrow="Entreprises">
+  <section class="detail-grid">
+    <app-stat-card title="Articles" value="12" color="brand" icon="building-2" />
+    <app-stat-card title="Abonnements" value="3" color="accent" icon="credit-card" />
+    <app-stat-card title="Paiements" value="18" color="success" icon="banknote" />
+  </section>
+
+  <app-detail-card
+    title="Informations generales"
+    description="Carte de lecture seule pour consultation rapide des champs de reference."
+    [items]="details"
+  />
+</app-simple-page>

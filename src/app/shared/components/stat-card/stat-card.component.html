@@ -1,0 +1,12 @@
+<a class="stat-card" [routerLink]="routerLink ?? null">
+  <div class="stat-icon stat-{{ color }}">
+    <lucide-icon [name]="icon" [size]="18"></lucide-icon>
+  </div>
+  <div class="stat-content">
+    <p>{{ title }}</p>
+    <strong>{{ value }}</strong>
+    @if (trend) {
+      <small>{{ trend }} {{ trendValue }}</small>
+    }
+  </div>
+</a>

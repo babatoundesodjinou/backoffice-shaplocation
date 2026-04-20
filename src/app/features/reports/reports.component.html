@@ -1,0 +1,14 @@
+<app-simple-page title="Rapports" description="Analyses et exports CSV." eyebrow="Rapports">
+  <div class="tabs">
+    <button type="button" (click)="tab.set('articles')">Articles</button>
+    <button type="button" (click)="tab.set('companies')">Entreprises</button>
+    <button type="button" (click)="tab.set('payments')">Paiements</button>
+    <button type="button" (click)="tab.set('users')">Utilisateurs</button>
+  </div>
+
+  <section class="grid">
+    <app-stat-card title="Conversions" value="24%" color="brand" icon="bar-chart-2" />
+    <app-stat-card title="Revenus" value="5,2 M" color="accent" icon="banknote" />
+    <app-stat-card title="Export" value="CSV" color="success" icon="download" />
+  </section>
+</app-simple-page>

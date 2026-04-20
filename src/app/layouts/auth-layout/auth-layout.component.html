@@ -1,0 +1,47 @@
+<main class="auth-shell">
+  <section class="auth-shell__hero">
+    <a class="brand" href="https://shaplocation.com" target="_blank" rel="noopener">
+      <img src="assets/logo.png" alt="ShapLocation" />
+    </a>
+
+    <div class="auth-shell__copy">
+      <span class="auth-shell__eyebrow">Backoffice immobilier</span>
+      <h1>Pilotez les biens, les contacts et les operations depuis une interface nette et securisee.</h1>
+      <p>
+        Un espace de travail pensé pour le suivi des annonces, la moderation et les actions commerciales,
+        avec une lisibilite optimisee en mode clair comme en mode sombre.
+      </p>
+    </div>
+
+    <div class="auth-shell__feature-list">
+      <div class="auth-shell__feature">
+        <lucide-icon name="shield-check" [size]="18"></lucide-icon>
+        <span>Sessions protegees et retours d'erreur explicites</span>
+      </div>
+      <div class="auth-shell__feature">
+        <lucide-icon name="layout-dashboard" [size]="18"></lucide-icon>
+        <span>Navigation responsive pour desktop, tablette et mobile</span>
+      </div>
+      <div class="auth-shell__feature">
+        <lucide-icon name="circle-check-big" [size]="18"></lucide-icon>
+        <span>Composants harmonises, lisibles et orientes action</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-shell__panel">
+    <div class="auth-shell__panel-top">
+      <button type="button" class="theme-toggle" (click)="toggleTheme()">
+        <lucide-icon [name]="dark() ? 'sun' : 'moon'" [size]="18"></lucide-icon>
+        <span>{{ dark() ? 'Mode clair' : 'Mode sombre' }}</span>
+      </button>
+      <a class="site-link" href="https://shaplocation.com" target="_blank" rel="noopener">
+        Retour au site
+      </a>
+    </div>
+
+    <div class="auth-card">
+      <router-outlet />
+    </div>
+  </section>
+</main>

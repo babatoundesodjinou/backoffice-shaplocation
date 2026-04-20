@@ -1,0 +1,45 @@
+.auth-form,
+.auth-form__header {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form__eyebrow {
+  color: var(--brand);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.auth-form h1 {
+  margin: 0;
+  color: var(--text-1);
+}
+
+.auth-form__notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.auth-form__notice lucide-icon {
+  color: var(--success);
+}
+
+.auth-form__back {
+  display: inline-flex;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

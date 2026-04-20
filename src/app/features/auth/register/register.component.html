@@ -1,0 +1,63 @@
+<section class="auth-form">
+  <div class="auth-form__header">
+    <span class="auth-form__eyebrow">Nouvel acces</span>
+    <h1>Creer un compte</h1>
+    <p>Preparer un acces backoffice pour un collaborateur ou un administrateur.</p>
+  </div>
+
+  <form class="auth-form__grid" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="app-field">
+      <span class="app-label">Nom complet</span>
+      <span class="app-input-wrap">
+        <span class="app-input-icon">
+          <lucide-icon name="users" [size]="18"></lucide-icon>
+        </span>
+        <input class="app-input" formControlName="fullName" placeholder="Ex: Awa Lawson" />
+      </span>
+      @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+        <span class="field-error">Le nom complet doit contenir au moins 3 caracteres.</span>
+      }
+    </label>
+
+    <label class="app-field">
+      <span class="app-label">Email</span>
+      <span class="app-input-wrap">
+        <span class="app-input-icon">
+          <lucide-icon name="mail" [size]="18"></lucide-icon>
+        </span>
+        <input class="app-input" type="email" formControlName="email" placeholder="nom@entreprise.com" />
+      </span>
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <span class="field-error">Une adresse email valide est requise.</span>
+      }
+    </label>
+
+    <label class="app-field">
+      <span class="app-label">Mot de passe temporaire</span>
+      <span class="app-input-wrap">
+        <span class="app-input-icon">
+          <lucide-icon name="key-round" [size]="18"></lucide-icon>
+        </span>
+        <input
+          class="app-input"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Au moins 8 caracteres"
+        />
+        <button type="button" class="app-input-toggle" (click)="togglePasswordVisibility()">
+          <lucide-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="18"></lucide-icon>
+        </button>
+      </span>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <span class="field-error">Le mot de passe doit contenir au moins 8 caracteres.</span>
+      }
+    </label>
+
+    <button type="submit" class="app-btn app-btn--primary">
+      <lucide-icon name="user-plus" [size]="18"></lucide-icon>
+      <span>Creer le compte</span>
+    </button>
+  </form>
+
+  <p class="auth-note">Vous avez deja un acces ? <a class="app-link" routerLink="/login">Retour a la connexion</a></p>
+</section>

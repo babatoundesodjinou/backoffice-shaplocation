@@ -1,0 +1,9 @@
+<app-simple-page title="Groupes d'équipements" description="Organisation des features par famille." eyebrow="Administration">
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom' },
+      { key: 'order', label: 'Ordre' }
+    ]"
+    [data]="groups"
+  />
+</app-simple-page>

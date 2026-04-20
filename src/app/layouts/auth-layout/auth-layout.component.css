@@ -1,0 +1,165 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(22rem, 30rem);
+  background:
+    radial-gradient(circle at top left, rgba(39, 52, 139, 0.18), transparent 36%),
+    radial-gradient(circle at bottom right, rgba(255, 222, 0, 0.16), transparent 32%),
+    var(--app-bg);
+}
+
+.auth-shell__hero,
+.auth-shell__panel {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.auth-shell__hero {
+  display: grid;
+  align-content: space-between;
+  gap: 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--surface-1) 72%, transparent);
+  box-shadow: var(--surface-shadow);
+}
+
+.brand img {
+  width: 10rem;
+  max-width: 100%;
+}
+
+.auth-shell__copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.auth-shell__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.45rem 0.7rem;
+  border-radius: 9999px;
+  background: rgba(39, 52, 139, 0.12);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.auth-shell__copy h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  color: var(--text-1);
+}
+
+.auth-shell__copy p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.auth-shell__feature-list {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 33rem;
+}
+
+.auth-shell__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  color: var(--text-2);
+  box-shadow: var(--surface-shadow);
+}
+
+.auth-shell__feature lucide-icon {
+  color: #27348B;
+}
+
+.auth-shell__panel {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.auth-shell__panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.theme-toggle,
+.site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  color: var(--text-2);
+  text-decoration: none;
+  box-shadow: var(--surface-shadow);
+}
+
+.theme-toggle {
+  cursor: pointer;
+}
+
+.auth-card {
+  border-radius: 1.75rem;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--surface-1) 94%, transparent);
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(18px);
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+@media (max-width: 1080px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-shell__hero {
+    padding-bottom: 0;
+  }
+
+  .auth-shell__panel {
+    padding-top: 0;
+    align-content: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-shell__panel-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-card {
+    padding: 1rem;
+    border-radius: 1.25rem;
+  }
+}

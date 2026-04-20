@@ -1,0 +1,11 @@
+<app-simple-page title="Utilisateurs" description="Gestion des comptes backoffice." eyebrow="Administration">
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom' },
+      { key: 'email', label: 'Email' },
+      { key: 'role', label: 'Rôle' },
+      { key: 'status', label: 'Statut' }
+    ]"
+    [data]="users"
+  />
+</app-simple-page>

@@ -1,0 +1,12 @@
+<app-simple-page title="Paiements" description="Transactions liées aux biens et abonnements." eyebrow="Entreprises">
+  <app-data-table
+    [columns]="[
+      { key: 'reference', label: 'Réf' },
+      { key: 'amount', label: 'Montant' },
+      { key: 'method', label: 'Méthode' },
+      { key: 'status', label: 'Statut' },
+      { key: 'date', label: 'Date' }
+    ]"
+    [data]="payments"
+  />
+</app-simple-page>

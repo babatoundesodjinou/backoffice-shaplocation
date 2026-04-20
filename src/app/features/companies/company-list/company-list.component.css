@@ -1,0 +1,11 @@
+.entity-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.modal-form {
+  display: grid;
+  gap: 1rem;
+}

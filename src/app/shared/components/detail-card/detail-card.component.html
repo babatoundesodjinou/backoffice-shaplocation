@@ -1,0 +1,17 @@
+<section class="detail-card">
+  <header class="detail-card__header">
+    <h3>{{ title }}</h3>
+    @if (description) {
+      <p>{{ description }}</p>
+    }
+  </header>
+
+  <div class="detail-card__grid">
+    @for (item of items; track item.label) {
+      <article class="detail-card__item">
+        <span>{{ item.label }}</span>
+        <strong>{{ item.value }}</strong>
+      </article>
+    }
+  </div>
+</section>

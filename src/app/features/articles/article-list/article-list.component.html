@@ -1,0 +1,45 @@
+<app-simple-page
+  title="Articles"
+  description="Gestion des biens immobiliers et annonces."
+  eyebrow="Biens & Annonces"
+>
+  <div class="toolbar">
+    <button type="button" [class.active]="viewMode() === 'grid'" (click)="setViewMode('grid')">
+      <lucide-icon name="layout-grid" [size]="16"></lucide-icon>
+      <span>Grille</span>
+    </button>
+    <button type="button" [class.active]="viewMode() === 'list'" (click)="setViewMode('list')">
+      <lucide-icon name="list" [size]="16"></lucide-icon>
+      <span>Liste</span>
+    </button>
+  </div>
+
+  @if (viewMode() === 'grid') {
+    <section class="grid">
+      @for (article of pagedArticles(); track article.id) {
+        <app-article-card [article]="article" />
+      }
+    </section>
+
+    <footer class="grid-pagination">
+      <button type="button" class="page-btn" [disabled]="currentPage() <= 1" (click)="goToPage(currentPage() - 1)">
+        <lucide-icon name="chevron-left" [size]="16"></lucide-icon>
+      </button>
+      <span>Page {{ currentPage() }} / {{ totalPages() }}</span>
+      <button type="button" class="page-btn" [disabled]="currentPage() >= totalPages()" (click)="goToPage(currentPage() + 1)">
+        <lucide-icon name="chevron-right" [size]="16"></lucide-icon>
+      </button>
+    </footer>
+  } @else {
+    <app-data-table
+      [columns]="[
+        { key: 'title', label: 'Titre', sortable: true },
+        { key: 'status', label: 'Statut', sortable: true },
+        { key: 'price', label: 'Prix', sortable: true },
+        { key: 'surface', label: 'Surface', sortable: true }
+      ]"
+      [data]="articles"
+      [pageSize]="5"
+    />
+  }
+</app-simple-page>

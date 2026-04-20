@@ -1,0 +1,11 @@
+<app-simple-page title="Commentaires" description="Modération des avis clients." eyebrow="Biens & Annonces">
+  <app-data-table
+    [columns]="[
+      { key: 'author', label: 'Auteur' },
+      { key: 'article', label: 'Article' },
+      { key: 'note', label: 'Note' },
+      { key: 'status', label: 'Statut' }
+    ]"
+    [data]="comments"
+  />
+</app-simple-page>

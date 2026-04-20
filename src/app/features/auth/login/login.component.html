@@ -1,0 +1,67 @@
+<section class="auth-form">
+  <div class="auth-form__header">
+    <span class="auth-form__eyebrow">Connexion securisee</span>
+    <h1>Accedez au backoffice</h1>
+    <p>Consultez les annonces, gerez les operations et reprenez votre session rapidement.</p>
+  </div>
+
+  <div class="auth-form__highlight">
+    <lucide-icon name="shield-check" [size]="18"></lucide-icon>
+    <span>Authentification securisee avec gestion de session et renouvellement de token.</span>
+  </div>
+
+  <form class="auth-form__grid" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="app-field">
+      <span class="app-label">Email professionnel</span>
+      <span class="app-input-wrap">
+        <span class="app-input-icon">
+          <lucide-icon name="mail" [size]="18"></lucide-icon>
+        </span>
+        <input class="app-input" type="email" formControlName="username" autocomplete="username" placeholder="nom@entreprise.com" />
+      </span>
+      @if (emailControl().touched && emailControl().invalid) {
+        <span class="field-error">Saisissez une adresse email valide.</span>
+      }
+    </label>
+
+    <label class="app-field">
+      <span class="app-label">Mot de passe</span>
+      <span class="app-input-wrap">
+        <span class="app-input-icon">
+          <lucide-icon name="key-round" [size]="18"></lucide-icon>
+        </span>
+        <input
+          class="app-input"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Au moins 8 caracteres"
+        />
+        <button
+          type="button"
+          class="app-input-toggle"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+        >
+          <lucide-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="18"></lucide-icon>
+        </button>
+      </span>
+      @if (passwordControl().touched && passwordControl().invalid) {
+        <span class="field-error">Le mot de passe doit contenir au moins 8 caracteres.</span>
+      }
+    </label>
+
+    <div class="auth-form__actions">
+      <button type="submit" class="app-btn app-btn--primary auth-form__submit" [disabled]="loading()">
+        <lucide-icon [name]="loading() ? 'refresh-cw' : 'shield-check'" [size]="18" [class.spin]="loading()"></lucide-icon>
+        <span>{{ loading() ? 'Connexion en cours...' : 'Se connecter' }}</span>
+      </button>
+
+      <a class="app-link auth-form__help" routerLink="/forgot-password">Mot de passe oublie ?</a>
+    </div>
+  </form>
+
+  <p class="auth-note">
+    Besoin d'un nouvel acces ? <a class="app-link" routerLink="/register">Creer un compte backoffice</a>
+  </p>
+</section>

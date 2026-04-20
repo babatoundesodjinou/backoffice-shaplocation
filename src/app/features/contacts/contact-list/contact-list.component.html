@@ -1,0 +1,12 @@
+<app-simple-page title="Contacts" description="Demandes entrantes et suivi." eyebrow="Communication">
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom' },
+      { key: 'email', label: 'Email' },
+      { key: 'phone', label: 'Téléphone' },
+      { key: 'subject', label: 'Sujet' },
+      { key: 'status', label: 'Statut' }
+    ]"
+    [data]="contacts"
+  />
+</app-simple-page>

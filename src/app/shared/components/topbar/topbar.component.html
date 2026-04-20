@@ -1,0 +1,77 @@
+<header class="topbar">
+  <button type="button" class="topbar__icon-btn menu-btn" (click)="menuToggle.emit()" aria-label="Ouvrir le menu">
+    <lucide-icon name="menu" [size]="18"></lucide-icon>
+  </button>
+
+  <div class="topbar__spacer"></div>
+
+  <div class="topbar__actions">
+    <button
+      type="button"
+      class="topbar__icon-btn"
+      (click)="toggleTheme()"
+      [attr.aria-label]="dark() ? 'Activer le mode clair' : 'Activer le mode sombre'"
+      [title]="dark() ? 'Mode clair' : 'Mode sombre'"
+    >
+      <lucide-icon [name]="dark() ? 'sun' : 'moon'" [size]="17"></lucide-icon>
+    </button>
+
+    <a
+      class="topbar__icon-btn"
+      routerLink="/backoffice/contacts"
+      aria-label="Contacts"
+      title="Contacts"
+    >
+      <lucide-icon name="mail" [size]="17"></lucide-icon>
+      @if (unreadContacts) {
+        <span class="topbar__badge">{{ unreadContacts }}</span>
+      }
+    </a>
+
+    <a
+      class="topbar__icon-btn"
+      routerLink="/backoffice/comments"
+      aria-label="Commentaires"
+      title="Commentaires"
+    >
+      <lucide-icon name="message-square" [size]="17"></lucide-icon>
+      @if (pendingComments) {
+        <span class="topbar__badge">{{ pendingComments }}</span>
+      }
+    </a>
+
+    <div class="user-menu" [class.user-menu--open]="userMenuOpen()">
+      <button
+        type="button"
+        class="user-menu__trigger"
+        (click)="toggleUserMenu(); $event.stopPropagation()"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="userMenuOpen()"
+      >
+        @if (currentUser()?.avatarUrl) {
+          <img class="user-menu__avatar-img" [src]="currentUser()?.avatarUrl ?? ''" [alt]="currentUser()?.name ?? 'Utilisateur'" />
+        } @else {
+          <span class="user-menu__avatar">{{ initials() }}</span>
+        }
+        <span class="user-menu__meta">
+          <strong>{{ currentUser()?.name || 'Utilisateur' }}</strong>
+          <span>{{ roleLabel() }}</span>
+        </span>
+        <lucide-icon name="chevron-down" [size]="16"></lucide-icon>
+      </button>
+
+      @if (userMenuOpen()) {
+        <div class="user-menu__panel" role="menu" (click)="$event.stopPropagation()">
+          <a class="user-menu__item" routerLink="/backoffice/profile" (click)="closeUserMenu()">
+            <lucide-icon name="user" [size]="16"></lucide-icon>
+            <span>Mon profil</span>
+          </a>
+          <button type="button" class="user-menu__item user-menu__item--danger" (click)="logout()">
+            <lucide-icon name="log-out" [size]="16"></lucide-icon>
+            <span>Deconnexion</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>

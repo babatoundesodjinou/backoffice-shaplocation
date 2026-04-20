@@ -1,0 +1,25 @@
+<app-simple-page title="Formulaire article" description="Création et édition d’un bien." eyebrow="Biens & Annonces">
+  <div class="steps">
+    <button type="button" (click)="step.set(1)">1. Général</button>
+    <button type="button" (click)="step.set(2)">2. Localisation</button>
+    <button type="button" (click)="step.set(3)">3. Équipements</button>
+    <button type="button" (click)="step.set(4)">4. Médias</button>
+  </div>
+
+  @if (step() === 1) {
+    <section class="card">
+      <input placeholder="Titre" />
+      <textarea placeholder="Description"></textarea>
+    </section>
+  } @else if (step() === 2) {
+    <section class="card">
+      <app-map-picker />
+    </section>
+  } @else if (step() === 3) {
+    <section class="card">Sélection des équipements et fonctionnalités.</section>
+  } @else {
+    <section class="card">
+      <app-image-upload />
+    </section>
+  }
+</app-simple-page>

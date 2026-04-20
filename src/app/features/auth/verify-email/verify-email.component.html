@@ -1,0 +1,19 @@
+<section class="auth-form">
+  <div class="auth-form__header">
+    <span class="auth-form__eyebrow">Verification</span>
+    <h1>Verification email</h1>
+    <p>Confirmez l adresse email pour activer l acces et finaliser la creation du compte.</p>
+  </div>
+
+  <div class="auth-form__notice">
+    <lucide-icon name="circle-check-big" [size]="18"></lucide-icon>
+    <span>Un lien de verification a ete prepare. Si vous ne le voyez pas, renvoyez-le.</span>
+  </div>
+
+  <button type="button" class="app-btn app-btn--primary" (click)="resend()">
+    <lucide-icon [name]="loading() ? 'refresh-cw' : 'send'" [size]="18" [class.spin]="loading()"></lucide-icon>
+    <span>{{ loading() ? 'Envoi...' : 'Renvoyer le lien' }}</span>
+  </button>
+
+  <a class="app-link auth-form__back" routerLink="/login">Retour a la connexion</a>
+</section>

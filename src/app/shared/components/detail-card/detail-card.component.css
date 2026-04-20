@@ -1,0 +1,52 @@
+.detail-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-1);
+  box-shadow: var(--surface-shadow);
+}
+
+.detail-card__header {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.detail-card__header h3,
+.detail-card__header p {
+  margin: 0;
+}
+
+.detail-card__header h3 {
+  color: var(--text-1);
+}
+
+.detail-card__header p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.detail-card__grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.detail-card__item {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
+}
+
+.detail-card__item span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.detail-card__item strong {
+  color: var(--text-1);
+  font-size: 0.95rem;
+}

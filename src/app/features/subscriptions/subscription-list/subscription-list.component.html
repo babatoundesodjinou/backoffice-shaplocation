@@ -1,0 +1,13 @@
+<app-simple-page title="Abonnements" description="Plans actifs et expirations." eyebrow="Entreprises">
+  <app-data-table
+    [columns]="[
+      { key: 'subscriber', label: 'Abonné' },
+      { key: 'plan', label: 'Plan' },
+      { key: 'start', label: 'Début' },
+      { key: 'end', label: 'Fin' },
+      { key: 'status', label: 'Statut' },
+      { key: 'amount', label: 'Montant' }
+    ]"
+    [data]="subscriptions"
+  />
+</app-simple-page>

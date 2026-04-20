@@ -1,0 +1,16 @@
+<div class="toast-stack" aria-live="polite" aria-atomic="true">
+  @for (toast of toasts(); track toast.id) {
+    <article class="toast toast-{{ toast.type }}">
+      <div class="toast__icon">
+        <lucide-icon [name]="iconName(toast.type)" [size]="18"></lucide-icon>
+      </div>
+      <div class="toast__body">
+        <strong>{{ title(toast.type) }}</strong>
+        <p>{{ toast.message }}</p>
+      </div>
+      <button type="button" class="toast__close" (click)="remove(toast.id)" aria-label="Fermer">
+        <lucide-icon name="x" [size]="16"></lucide-icon>
+      </button>
+    </article>
+  }
+</div>

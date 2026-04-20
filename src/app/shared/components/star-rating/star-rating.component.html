@@ -1,0 +1,5 @@
+<div class="stars" aria-label="note">
+  @for (star of [1,2,3,4,5]; track star) {
+    <span [class.filled]="star <= value">★</span>
+  }
+</div>

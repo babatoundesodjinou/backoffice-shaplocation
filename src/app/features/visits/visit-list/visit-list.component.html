@@ -1,0 +1,12 @@
+<app-simple-page title="Visites" description="Liste des visites planifiées." eyebrow="Biens & Annonces">
+  <app-data-table
+    [columns]="[
+      { key: 'article', label: 'Article' },
+      { key: 'client', label: 'Client' },
+      { key: 'agent', label: 'Agent' },
+      { key: 'date', label: 'Date' },
+      { key: 'status', label: 'Statut' }
+    ]"
+    [data]="visits"
+  />
+</app-simple-page>

@@ -1,0 +1,66 @@
+<app-simple-page
+  [title]="isEdit ? 'Modifier la categorie' : 'Nouvelle categorie'"
+  description="Modele de formulaire en page pour l ajout et la modification de donnees."
+  eyebrow="Administration"
+>
+  <app-form-page-shell
+    [title]="isEdit ? 'Edition de categorie' : 'Creation de categorie'"
+    description="Formulaire page responsive avec zone principale, panneau de contexte et actions fixes."
+    eyebrow="Categorie"
+    icon="pencil"
+    [hasAside]="true"
+  >
+    <form shell-main class="page-form" [formGroup]="form">
+      <label class="app-field">
+        <span class="app-label">Nom</span>
+        <span class="app-input-wrap">
+          <input class="app-input" formControlName="name" placeholder="Ex: Villas premium" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Statut</span>
+        <span class="app-input-wrap">
+          <select class="app-input" formControlName="status">
+            <option value="Actif">Actif</option>
+            <option value="Brouillon">Brouillon</option>
+            <option value="Archive">Archive</option>
+          </select>
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Icône</span>
+        <span class="app-input-wrap">
+          <input class="app-input" formControlName="icon" placeholder="tag" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Description</span>
+        <span class="app-input-wrap">
+          <textarea class="app-input" formControlName="description" rows="5" placeholder="Description fonctionnelle"></textarea>
+        </span>
+      </label>
+    </form>
+
+    <div shell-side>
+      <app-detail-card
+        title="Apercu de configuration"
+        description="Bloc de lecture seule reutilisable pour afficher le contexte de la donnee."
+        [items]="previewItems"
+      />
+    </div>
+
+    <div shell-actions class="page-form__actions">
+      <a class="app-btn app-btn--ghost" routerLink="/backoffice/categories">
+        <lucide-icon name="arrow-left" [size]="16"></lucide-icon>
+        <span>Retour</span>
+      </a>
+      <button type="button" class="app-btn app-btn--primary" (click)="submit()">
+        <lucide-icon name="save" [size]="16"></lucide-icon>
+        <span>{{ isEdit ? 'Enregistrer les modifications' : 'Creer la categorie' }}</span>
+      </button>
+    </div>
+  </app-form-page-shell>
+</app-simple-page>

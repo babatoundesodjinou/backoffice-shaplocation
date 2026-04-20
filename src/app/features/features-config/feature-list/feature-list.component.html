@@ -1,0 +1,10 @@
+<app-simple-page title="Équipements" description="Gestion des caractéristiques des biens." eyebrow="Administration">
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom' },
+      { key: 'group', label: 'Groupe' },
+      { key: 'unit', label: 'Unité' }
+    ]"
+    [data]="features"
+  />
+</app-simple-page>

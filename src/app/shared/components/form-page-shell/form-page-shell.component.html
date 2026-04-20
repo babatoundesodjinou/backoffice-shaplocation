@@ -1,0 +1,32 @@
+<section class="form-page-shell">
+  <header class="form-page-shell__header">
+    <div class="form-page-shell__icon">
+      <lucide-icon [name]="icon" [size]="20"></lucide-icon>
+    </div>
+    <div class="form-page-shell__copy">
+      @if (eyebrow) {
+        <p>{{ eyebrow }}</p>
+      }
+      <h2>{{ title }}</h2>
+      @if (description) {
+        <span>{{ description }}</span>
+      }
+    </div>
+  </header>
+
+  <div class="form-page-shell__grid" [class.form-page-shell__grid--with-aside]="hasAside">
+    <div class="form-page-shell__main">
+      <ng-content select="[shell-main]"></ng-content>
+    </div>
+
+    @if (hasAside) {
+      <aside class="form-page-shell__aside">
+        <ng-content select="[shell-side]"></ng-content>
+      </aside>
+    }
+  </div>
+
+  <footer class="form-page-shell__actions">
+    <ng-content select="[shell-actions]"></ng-content>
+  </footer>
+</section>

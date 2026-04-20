@@ -1,0 +1,13 @@
+<app-simple-page title="Fiche utilisateur" description="Modele de consultation des informations de compte." eyebrow="Administration">
+  <section class="grid">
+    <app-stat-card title="Articles publies" value="14" color="brand" icon="building-2" />
+    <app-stat-card title="Abonnements" value="3" color="accent" icon="credit-card" />
+    <app-stat-card title="Paiements" value="8" color="success" icon="banknote" />
+  </section>
+
+  <app-detail-card
+    title="Informations de compte"
+    description="Vue detaillee lisible en mode clair et sombre."
+    [items]="details"
+  />
+</app-simple-page>

@@ -1,0 +1,85 @@
+<section class="data-table">
+  <div class="data-table__toolbar">
+    <div class="data-table__summary">
+      <strong>{{ resolvedTotalItems }}</strong>
+      <span>elements</span>
+    </div>
+    <button type="button" class="toolbar-btn" (click)="exportCsv()">
+      <lucide-icon name="download" [size]="16"></lucide-icon>
+      <span>Exporter CSV</span>
+    </button>
+  </div>
+
+  <div class="data-table__wrap">
+    <table>
+      <thead>
+        <tr>
+          @for (column of columns; track column.key) {
+            <th>
+              @if (column.sortable) {
+                <button type="button" class="sort-btn" (click)="toggleSort(column)">
+                  <span>{{ column.label }}</span>
+                  <lucide-icon name="arrow-up-down" [size]="14"></lucide-icon>
+                </button>
+              } @else {
+                <span>{{ column.label }}</span>
+              }
+            </th>
+          }
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (loading) {
+          @for (row of loadingRows; track $index) {
+            <tr>
+              @for (column of columns; track column.key) {
+                <td><div class="skeleton-line"></div></td>
+              }
+              <td><div class="skeleton-line short"></div></td>
+            </tr>
+          }
+        } @else if (pagedData.length === 0) {
+          <tr>
+            <td class="empty" [attr.colspan]="columns.length + 1">{{ emptyLabel }}</td>
+          </tr>
+        } @else {
+          @for (row of pagedData; track $index) {
+            <tr>
+              @for (column of columns; track column.key) {
+                <td>{{ cellValue(row, columnKey(column)) }}</td>
+              }
+              <td>
+                <div class="actions">
+                  <button type="button" class="icon-btn" (click)="rowAction.emit({ action: 'view', row })" aria-label="Voir">
+                    <lucide-icon name="eye" [size]="16"></lucide-icon>
+                  </button>
+                  <button type="button" class="icon-btn" (click)="rowAction.emit({ action: 'edit', row })" aria-label="Modifier">
+                    <lucide-icon name="pencil" [size]="16"></lucide-icon>
+                  </button>
+                  <button type="button" class="icon-btn danger" (click)="rowAction.emit({ action: 'delete', row })" aria-label="Supprimer">
+                    <lucide-icon name="trash-2" [size]="16"></lucide-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="data-table__footer">
+    <p>Affichage {{ startItem }}-{{ endItem }} sur {{ resolvedTotalItems }}</p>
+    <div class="pagination">
+      <button type="button" class="page-btn" [disabled]="currentPage <= 1" (click)="goToPage(currentPage - 1)">
+        <lucide-icon name="chevron-left" [size]="16"></lucide-icon>
+      </button>
+      <span>Page {{ currentPage }} / {{ totalPages }}</span>
+      <button type="button" class="page-btn" [disabled]="currentPage >= totalPages" (click)="goToPage(currentPage + 1)">
+        <lucide-icon name="chevron-right" [size]="16"></lucide-icon>
+      </button>
+    </div>
+  </footer>
+</section>

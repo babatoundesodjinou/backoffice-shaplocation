@@ -1,0 +1,18 @@
+<app-simple-page title="Localisation" description="Gestion des pays, départements, communes, arrondissements et quartiers." eyebrow="Administration">
+  <div class="tabs">
+    <button type="button" (click)="tab.set('countries')">Pays</button>
+    <button type="button" (click)="tab.set('departments')">Départements</button>
+    <button type="button" (click)="tab.set('communes')">Communes</button>
+    <button type="button" (click)="tab.set('districts')">Arrondissements</button>
+    <button type="button" (click)="tab.set('neighborhoods')">Quartiers</button>
+  </div>
+
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom' },
+      { key: 'parent', label: 'Parent' },
+      { key: 'code', label: 'Code' }
+    ]"
+    [data]="rows"
+  />
+</app-simple-page>

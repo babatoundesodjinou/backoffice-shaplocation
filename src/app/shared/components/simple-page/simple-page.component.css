@@ -1,0 +1,9 @@
+.simple-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.simple-page__content {
+  display: grid;
+  gap: 1rem;
+}

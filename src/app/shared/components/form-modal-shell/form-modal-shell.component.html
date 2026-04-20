@@ -1,0 +1,28 @@
+@if (open) {
+  <div class="form-modal-shell__overlay" role="dialog" aria-modal="true">
+    <section class="form-modal-shell">
+      <header class="form-modal-shell__header">
+        <div class="form-modal-shell__icon">
+          <lucide-icon [name]="icon" [size]="20"></lucide-icon>
+        </div>
+        <div class="form-modal-shell__copy">
+          <h3>{{ title }}</h3>
+          @if (description) {
+            <p>{{ description }}</p>
+          }
+        </div>
+        <button type="button" class="form-modal-shell__close" (click)="close.emit()" aria-label="Fermer">
+          <lucide-icon name="x" [size]="18"></lucide-icon>
+        </button>
+      </header>
+
+      <div class="form-modal-shell__body">
+        <ng-content select="[modal-body]"></ng-content>
+      </div>
+
+      <footer class="form-modal-shell__actions">
+        <ng-content select="[modal-actions]"></ng-content>
+      </footer>
+    </section>
+  </div>
+}

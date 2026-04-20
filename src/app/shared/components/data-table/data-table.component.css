@@ -1,0 +1,147 @@
+.data-table {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--surface-1);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+.data-table__toolbar,
+.data-table__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.data-table__footer {
+  border-bottom: 0;
+  border-top: 1px solid var(--surface-border);
+}
+
+.data-table__summary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--text-muted);
+}
+
+.data-table__summary strong {
+  color: var(--text-1);
+}
+
+.toolbar-btn,
+.page-btn,
+.icon-btn,
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.toolbar-btn,
+.page-btn,
+.icon-btn {
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+  color: var(--text-2);
+  padding: 0.55rem 0.8rem;
+}
+
+.page-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  padding: 0.45rem;
+}
+
+.icon-btn.danger {
+  color: #b91c1c;
+}
+
+.data-table__wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+th {
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+td {
+  color: var(--text-2);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.skeleton-line {
+  height: 0.85rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #dbe4f0 25%, #f3f6fb 37%, #dbe4f0 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+@media (max-width: 768px) {
+  .data-table__toolbar,
+  .data-table__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination {
+    justify-content: space-between;
+  }
+}

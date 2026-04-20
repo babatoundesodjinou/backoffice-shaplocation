@@ -1,0 +1,25 @@
+<div class="dashboard-shell">
+  <app-sidebar
+    [open]="sidebarOpen"
+    [isAdmin]="isAdmin()"
+    [unreadContacts]="unreadContacts"
+    [pendingComments]="pendingComments"
+    [userName]="currentUser()?.name || 'Utilisateur'"
+    [userRole]="currentUser()?.role || 'Backoffice'"
+  />
+
+  @if (sidebarOpen) {
+    <button type="button" class="dashboard-shell__overlay" (click)="closeSidebar()" aria-label="Fermer le menu"></button>
+  }
+
+  <div class="dashboard-shell__main">
+    <app-topbar
+      [unreadContacts]="unreadContacts"
+      [pendingComments]="pendingComments"
+      (menuToggle)="toggleSidebar()"
+    />
+    <main class="dashboard-shell__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

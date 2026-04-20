@@ -1,0 +1,82 @@
+<app-simple-page title="Entreprises" description="Agences et promoteurs partenaires." eyebrow="Entreprises">
+  <div class="entity-toolbar">
+    <a class="app-btn app-btn--secondary" routerLink="/backoffice/companies/new">
+      <lucide-icon name="save" [size]="16"></lucide-icon>
+      <span>Formulaire page</span>
+    </a>
+    <button type="button" class="app-btn app-btn--primary" (click)="openCreateModal()">
+      <lucide-icon name="plus" [size]="16"></lucide-icon>
+      <span>Ajouter</span>
+    </button>
+  </div>
+
+  <app-data-table
+    [columns]="[
+      { key: 'name', label: 'Nom', sortable: true },
+      { key: 'status', label: 'Statut', sortable: true },
+      { key: 'articles', label: 'Articles', sortable: true },
+      { key: 'email', label: 'Email', sortable: true }
+    ]"
+    [data]="companies()"
+    [pageSize]="6"
+    (rowAction)="handleRowAction($event)"
+  />
+
+  <app-form-modal-shell
+    [open]="modalOpen()"
+    [title]="editingId() ? 'Modifier l entreprise' : 'Nouvelle entreprise'"
+    description="Modele modal pour edition rapide sans quitter la liste."
+    icon="briefcase"
+    (close)="closeModal()"
+  >
+    <div modal-body class="modal-form">
+      <label class="app-field">
+        <span class="app-label">Nom</span>
+        <span class="app-input-wrap">
+          <input class="app-input" [formControl]="form.controls.name" placeholder="Ex: Shap Immo" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Email</span>
+        <span class="app-input-wrap">
+          <input class="app-input" type="email" [formControl]="form.controls.email" placeholder="contact@entreprise.com" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Telephone</span>
+        <span class="app-input-wrap">
+          <input class="app-input" [formControl]="form.controls.phone" placeholder="+229 01 90 00 00 00" />
+        </span>
+      </label>
+
+      <label class="app-field">
+        <span class="app-label">Statut</span>
+        <span class="app-input-wrap">
+          <select class="app-input" [formControl]="form.controls.status">
+            <option value="Actif">Actif</option>
+            <option value="En attente">En attente</option>
+            <option value="Suspendu">Suspendu</option>
+          </select>
+        </span>
+      </label>
+    </div>
+
+    <div modal-actions>
+      <button type="button" class="app-btn app-btn--ghost" (click)="closeModal()">Annuler</button>
+      <button type="button" class="app-btn app-btn--primary" (click)="save()">
+        <lucide-icon name="save" [size]="16"></lucide-icon>
+        <span>{{ editingId() ? 'Mettre a jour' : 'Enregistrer' }}</span>
+      </button>
+    </div>
+  </app-form-modal-shell>
+
+  <app-confirm-modal
+    [open]="!!deleteCandidate()"
+    title="Supprimer l entreprise"
+    [description]="'Cette action supprimera ' + (deleteCandidate()?.name || 'cet element') + ' de la liste actuelle.'"
+    (cancel)="deleteCandidate.set(null)"
+    (confirm)="confirmDelete()"
+  />
+</app-simple-page>

@@ -1,0 +1,71 @@
+.article-card {
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: var(--surface-1);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+.article-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+}
+
+.article-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.article-badges,
+.article-meta,
+.article-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.article-copy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.article-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-1);
+}
+
+.article-body p,
+.article-meta span {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.article-meta span {
+  font-weight: 700;
+}
+
+.article-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.85rem;
+  background: var(--surface-2);
+  color: var(--text-2);
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.article-actions__status {
+  color: var(--brand);
+}

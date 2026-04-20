@@ -1,0 +1,20 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-panels {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  border-radius: 1.25rem;
+  padding: 1rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  color: var(--text-1);
+}
